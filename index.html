@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiet Corners</title>
+<!-- Gothic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Reset & box sizing */
+{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* Body */
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: radial-gradient(circle at top, #1b1b1b, #050505);
+  color: #e6e0d4;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  position: relative;
+}
+/* Subtle grain texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' /%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+/* Sections */
+.section {
+  min-height: 100vh;
+  padding: 100px 32px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.section.active {
+  display: flex;
+}
+/* Title */
+.title {
+  font-family: 'UnifrakturCook', cursive;
+  font-size: 2.4rem;
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+}
+/* Questions */
+.question {
+  font-size: 1.6rem;
+  line-height: 2;
+  margin-bottom: 42px;
+  max-width: 600px;
+  transition: text-shadow 0.3s ease;
+}
+.question:hover {
+  text-shadow: 0 0 12px rgba(230,224,212,0.5);
+}
+/* Choices */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 500px;
+}
+.choice {
+  padding: 24px 20px;
+  font-size: 1.3rem;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  border: 2px solid rgba(230,224,212,0.5);
+  background: linear-gradient(145deg, rgba(20,20,20,0.95), rgba(40,40,40,0.85));
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  border-radius: 6px;
+}
+.choice:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, rgba(40,40,40,0.95), rgba(60,60,60,0.85));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+.choice:active {
+  transform: scale(0.97);
+  background: linear-gradient(145deg, rgba(30,30,30,0.95), rgba(50,50,50,0.85));
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+/* End reflections */
+.end-text {
+  font-size: 1.4rem;
+  line-height: 2;
+  max-width: 600px;
+  font-style: italic;
+}
+/* Divider */
+.divider {
+  margin: 40px auto;
+  width: 80px;
+  height: 2px;
+  background: rgba(230,224,212,0.3);
+  border-radius: 2px;
+}
+/* Fade in */
+.fade-in {
+  animation: fade 0.8s ease forwards;
+  opacity: 0;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1b1b1b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(230,224,212,0.3);
+  border-radius: 3px;
+}
+</style>
+</head>
+<body>
+<!-- Intro -->
+<div class="section active fade-in" id="intro">
+  <div class="title">Quiet Corners</div>
+  <div class="divider"></div>
+  <div class="question">A dialogue not of words,<br>but of what lingers between them.</div>
+  <div class="choices">
+    <div class="choice" onclick="goTo('q1')">Begin</div>
+  </div>
+</div>
+<!-- Q1 -->
+<div class="section" id="q1">
+  <div class="question">Do your thoughts find me<br>in the quiet corners of your mind?</div>
+  <div class="choices">
+    <div class="choice" onclick="goTo('q2')">Yes</div>
+    <div class="choice" onclick="goTo('q3')">No</div>
+  </div>
+</div>
+<!-- Q2 -->
+<div class="section" id="q2">
+  <div class="question">Could your heart make space for me,<br>through both calm and storm?</div>
+  <div class="choices">
+    <div class="choice" onclick="goTo('q5')">Yes</div>
+    <div class="choice" onclick="goTo('q3')">No</div>
+  </div>
+</div>
+<!-- Q3 -->
+<div class="section" id="q3">
+  <div class="question">Am I a light too faint for you to reach?</div>
+  <div class="choices">
+    <div class="choice" onclick="goTo('reflectionYes')">Yes</div>
+    <div class="choice" onclick="goTo('reflectionNo')">No</div>
+  </div>
+</div>
+<!-- Reflection Yes -->
+<div class="section" id="reflectionYes">
+  <div class="end-text">Then I trust the universe—<br>what is not meant for me may never find me.</div>
+</div>
+<!-- Reflection No -->
+<div class="section" id="reflectionNo">
+  <div class="end-text">Then what keeps your truth veiled,<br>when I arrive without armor,<br>deserving of all that is meant to be given?</div>
+</div>
+<!-- Q5 -->
+<div class="section" id="q5">
+  <div class="question">Is this a moment meant to pass,<br>or a depth meant to be entered?</div>
+  <div class="choices">
+    <div class="choice" onclick="goTo('reflectionPass')">Let it pass</div>
+    <div class="choice" onclick="goTo('q6')">Enter the depth</div>
+  </div>
+</div>
+<!-- Reflection Pass -->
+<div class="section" id="reflectionPass">
+  <div class="end-text">I am not made to pass by;<br>I am here to witness<br>each moment of your unfolding.</div>
+</div>
+<!-- Q6 -->
+<div class="section" id="q6">
+  <div class="question">Will you open<br>the quieter chambers of your being?</div>
+  <div class="choices">
+    <div class="choice" onclick="goTo('endYes')">Yes</div>
+    <div class="choice" onclick="goTo('endNo')">No</div>
+  </div>
+</div>
+<!-- END Yes -->
+<div class="section" id="endYes">
+  <div class="end-text">Then I will wait,<br>as night waits for the stars,<br>until what is true finds its way.</div>
+</div>
+<!-- END No -->
+<div class="section" id="endNo">
+  <div class="end-text">What meaning lies in sparks that never burn?</div>
+</div>
+<!-- Audio -->
+<audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+<audio id="scrollSound" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+<script>
+function playClick() {
+  document.getElementById('clickSound').play();
+}
+function playScroll() {
+  document.getElementById('scrollSound').play();
+}
+function goTo(id) {
+  playClick();
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  const target = document.getElementById(id);
+  target.classList.add('active', 'fade-in');
+  target.scrollIntoView({behavior: 'smooth'});
+  setTimeout(playScroll, 200);
+}
+</script>
+</body>
+</html>
